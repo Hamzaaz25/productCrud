@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -52,6 +54,32 @@ class UserController extends Controller
         
             return response()->json(['message'=>'user does not exist']);
         
+
+    }
+    
+
+    public function register(Request $request){
+        $name = $request->input("name");
+        $email = $request->input("email");
+        $phone = $request->input("phone");
+
+        $att = [
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone
+        ];
+
+        
+        $user = User::create($att);
+
+        Auth::login($user);
+
+        if($user) {
+            return response()->json(['message' => 'User registered successfully']);
+        } else {
+            return response()->json(['message' => 'User registration failed']);
+        }
+
 
     }
 }
